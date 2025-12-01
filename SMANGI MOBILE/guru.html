@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="styles.css">
+    <title>Guru Panel</title>
+</head>
+<body style="background:#fff; padding:15px;">
+    <h3>Rekap Lokal & Sync</h3>
+    <button class="btn-outline" onclick="exportCSV()">Export CSV (Lokal)</button>
+    <div id="queue-list" style="margin-top:20px; font-size:12px;"></div>
+
+    <script src="db.js"></script>
+    <script>
+        (async () => {
+            const q = await db.getQueue();
+            const el = document.getElementById('queue-list');
+            if(q.length === 0) el.innerHTML = "<p>Semua data sudah tersinkron ke Server.</p>";
+            else {
+                el.innerHTML = `<b>${q.length} Data Belum Terkirim:</b><br>`;
+                q.forEach(i => {
+                    el.innerHTML += `<div style="border-bottom:1px solid #eee; padding:5px;">${i.name} - ${i.timestamp}</div>`;
+                });
+            }
+        })();
+
+        async function exportCSV() {
+            const q = await db.getQueue(); // Bisa dikembangkan untuk menyimpan riwayat sukses lokal juga
+            if(q.length === 0) return alert("Tidak ada data lokal.");
+            
+            let csv = "Timestamp,Nama,Kelas,Status\n";
+            q.forEach(row => {
+                csv += `${row.timestamp},${row.name},${row.kelas},Pending Sync\n`;
+            });
+            
+            const blob = new Blob([csv], { type: 'text/csv' });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url; a.download = 'rekap_lokal.csv';
+            a.click();
+        }
+    </script>
+</body>
+</html>

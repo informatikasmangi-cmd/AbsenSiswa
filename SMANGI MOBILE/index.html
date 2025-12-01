@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>SMAN 1 SARIWANGI</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link rel="manifest" href="manifest.json">
+</head>
+<body>
+    <header class="header">
+        <span class="material-icons">menu</span>
+        <div class="header-brand">
+            <img id="logo-img" src="" alt="Logo">
+            <span>SMAN 1 SARIWANGI</span>
+        </div>
+        <span class="material-icons">notifications</span>
+    </header>
+
+    <main class="content">
+        <div class="profile-card">
+            <div>
+                <small style="color:#666; font-weight:bold;">SISWA</small>
+                <h3 id="u-name">Memuat...</h3>
+                <p id="u-class">...</p>
+            </div>
+            <div class="avatar-circle">
+                <img src="https://ui-avatars.com/api/?name=Siswa&background=random" id="u-avatar" alt="User">
+            </div>
+        </div>
+
+        <div class="card status-card">
+            <div class="icon-box green"><span class="material-icons">location_on</span></div>
+            <div class="status-info">
+                <strong>Skema : PRESENSI DI SEKOLAH</strong>
+                <small>Lokasi : SMAN 1 SARIWANGI</small>
+                <div id="gps-status" style="font-weight:bold; color:#d9534f;">Jarak realtime : Mencari...</div>
+            </div>
+            <div class="icon-box yellow"><span class="material-icons">calendar_today</span></div>
+        </div>
+
+        <div class="card attendance-box">
+            <div class="banner-blue">Selfi foto divalidasi dengan face recognition</div>
+            <div style="padding:15px; text-align:center;">
+                <div id="date-now" style="font-weight:bold; color:#555;">...</div>
+                <h1 id="clock-now" style="margin:5px 0;">00:00:00</h1>
+                
+                <div class="btn-group">
+                    <div>
+                        <small>Masuk Sekolah</small><br>
+                        <button class="btn-outline" onclick="goAbsen('MASUK')">ABSEN MASUK</button>
+                    </div>
+                    <div>
+                        <small>Pulang Sekolah</small><br>
+                        <button class="btn-outline" onclick="goAbsen('PULANG')">ABSEN PULANG</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid-menu">
+            <div class="menu-item"><div class="circle c-green"><span class="material-icons">mail</span></div><span>Surat</span></div>
+            <div class="menu-item"><div class="circle c-red"><span class="material-icons">local_fire_department</span></div><span>EWS</span></div>
+            <div class="menu-item"><div class="circle c-orange"><span class="material-icons">assessment</span></div><span>Laporan</span></div>
+            <div class="menu-item"><div class="circle c-blue"><span class="material-icons">work</span></div><span>Dinas Luar</span></div>
+            <div class="menu-item"><div class="circle c-cyan"><span class="material-icons">schedule</span></div><span>Izin</span></div>
+            <div class="menu-item"><div class="circle c-yellow"><span class="material-icons">history</span></div><span>Riwayat</span></div>
+        </div>
+    </main>
+
+    <div id="sync-bar" class="hidden">
+        <span class="material-icons spin">sync</span> <span id="sync-text">Sinkronisasi Data...</span>
+    </div>
+
+    <nav class="bottom-nav">
+        <a href="#" class="active"><span class="material-icons">home</span>Beranda</a>
+        <a href="guru.html"><span class="material-icons">grid_view</span>Aplikasi</a>
+        <div class="fab-wrapper"><div class="fab">+</div></div>
+        <a href="#"><span class="material-icons">settings</span>Pengaturan</a>
+        <a href="#"><span class="material-icons">person</span>Profile</a>
+    </nav>
+
+    <script src="db.js"></script>
+    <script src="app.js"></script>
+    <script src="sync.js"></script>
+</body>
+</html>

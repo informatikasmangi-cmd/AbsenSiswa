@@ -1,0 +1,9 @@
+{
+  "name": "Absensi SMAN 1 Sariwangi",
+  "short_name": "SMAN1 PWA",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#009548",
+  "icons": []
+}
